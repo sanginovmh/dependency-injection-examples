@@ -1,13 +1,14 @@
+import example.app.MyAppConfig;
 import example.app.MyService;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class MyApplication {
 
     public static void main(String[] args) {
 
         ApplicationContext ctx =
-                new ClassPathXmlApplicationContext("beans.xml");
+                new AnnotationConfigApplicationContext(MyAppConfig.class);
 
         MyService service =
                 ctx.getBean(MyService.class);
