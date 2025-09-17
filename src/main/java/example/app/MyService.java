@@ -2,18 +2,30 @@ package example.app;
 
 public class MyService {
 
-    private final double someDouble;
-    private final double otherDouble;
-    private final String someString;
+    private double someDouble;
+    private double otherDouble;
+    private String someString;
 
-    private final MyDAO myDAO;
-    private final MyLogger myLogger;
+    private MyDAO myDAO;
+    private MyLogger myLogger;
 
-    public MyService(double someDouble, double otherDouble, String someString, MyDAO myDAO, MyLogger myLogger) {
+    public void setSomeDouble(double someDouble) {
         this.someDouble = someDouble;
+    }
+
+    public void setOtherDouble(double otherDouble) {
         this.otherDouble = otherDouble;
+    }
+
+    public void setSomeString(String someString) {
         this.someString = someString;
+    }
+
+    public void setMyDAO(MyDAO myDAO) {
         this.myDAO = myDAO;
+    }
+
+    public void setMyLogger(MyLogger myLogger) {
         this.myLogger = myLogger;
     }
 

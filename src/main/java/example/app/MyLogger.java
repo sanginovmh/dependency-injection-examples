@@ -2,10 +2,10 @@ package example.app;
 
 public class MyLogger {
 
-    private final MyHelper helper;
+    private MyHelper helper;
 
-    public MyLogger(MyHelper myHelper) {
-        this.helper = myHelper;
+    public void setHelper(MyHelper helper) {
+        this.helper = helper;
     }
 
     public String log(String logData) {

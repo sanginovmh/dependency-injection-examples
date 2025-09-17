@@ -9,14 +9,14 @@
     <bean id="helperBean" class="example.app.MyHelper"/>
 
     <bean id="loggerBean" class="example.app.MyLogger">
-        <constructor-arg ref="helperBean"/>
+        <property name="helper" ref="helperBean"/>
     </bean>
 
     <bean id="serviceBean" class="example.app.MyService">
-        <constructor-arg name="someDouble" value="3.1415"/>
-        <constructor-arg name="otherDouble" value="2.7182"/>
-        <constructor-arg name="someString" value="hi"/>
-        <constructor-arg type="example.app.MyDAO" ref="daoBean"/>
-        <constructor-arg type="example.app.MyLogger" ref="loggerBean"/>
+        <property name="someDouble" value="3.1415"/>
+        <property name="otherDouble" value="2.7182"/>
+        <property name="someString" value="hi"/>
+        <property name="myDAO" ref="daoBean"/>
+        <property name="myLogger" ref="loggerBean"/>
     </bean>
 </beans>
