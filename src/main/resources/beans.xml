@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="daoBean" class="example.app.MyDAO"/>
+
+    <bean id="helperBean" class="example.app.MyHelper"/>
+
+    <bean id="loggerBean" class="example.app.MyLogger">
+        <constructor-arg ref="helperBean"/>
+    </bean>
+
+    <bean id="serviceBean" class="example.app.MyService">
+        <constructor-arg name="someDouble" value="3.1415"/>
+        <constructor-arg name="otherDouble" value="2.7182"/>
+        <constructor-arg name="someString" value="hi"/>
+        <constructor-arg type="example.app.MyDAO" ref="daoBean"/>
+        <constructor-arg type="example.app.MyLogger" ref="loggerBean"/>
+    </bean>
+</beans>
